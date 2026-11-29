@@ -1,0 +1,70 @@
+{
+  "label_policy": "Target adapt_train lists images only; dev/test labels remain in their split roots. All checkpoint selection is source-validation Dice only.",
+  "protocol": "reverse_protocol_v1",
+  "seed": 20260727,
+  "source": {
+    "dataset": "BUSBRA",
+    "train_cases": 851,
+    "train_images": 1496,
+    "val_cases": 213,
+    "val_images": 379
+  },
+  "targets": {
+    "breast": {
+      "grouping": "case filename key",
+      "groups": {
+        "adapt_train": 179,
+        "dev": 26,
+        "test": 51
+      },
+      "images": {
+        "adapt_train": 179,
+        "dev": 26,
+        "test": 51
+      },
+      "ready_root": "./data/breast2d_ready"
+    },
+    "bus_uc": {
+      "grouping": "image-level only; no patient metadata available",
+      "groups": {
+        "adapt_train": 568,
+        "dev": 81,
+        "test": 162
+      },
+      "images": {
+        "adapt_train": 568,
+        "dev": 81,
+        "test": 162
+      },
+      "ready_root": "./data/bus_uc2d_ready_v1"
+    },
+    "busi": {
+      "grouping": "patient/case filename key",
+      "groups": {
+        "adapt_train": 453,
+        "dev": 65,
+        "test": 129
+      },
+      "images": {
+        "adapt_train": 453,
+        "dev": 65,
+        "test": 129
+      },
+      "ready_root": "./data/busi2d_nomralfree"
+    },
+    "uclm": {
+      "grouping": "anonymized patient prefix",
+      "groups": {
+        "adapt_train": 26,
+        "dev": 4,
+        "test": 8
+      },
+      "images": {
+        "adapt_train": 457,
+        "dev": 100,
+        "test": 126
+      },
+      "ready_root": "./data/bus_uclm2d_ready"
+    }
+  }
+}

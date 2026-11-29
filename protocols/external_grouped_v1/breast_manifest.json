@@ -1,0 +1,16 @@
+{
+  "dataset": "breast",
+  "groups": {
+    "adapt_train": 179,
+    "dev": 26,
+    "test": 51
+  },
+  "images": {
+    "adapt_train": 179,
+    "dev": 26,
+    "test": 51
+  },
+  "label_policy": "adapt_train paths expose images only to training; dev/test labels are never used for checkpoint selection",
+  "protocol": "external_grouped_v1",
+  "seed": 20260722
+}
