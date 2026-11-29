@@ -42,7 +42,6 @@ The weight `w` scales both the pixel wise cross entropy and the foreground Dice 
 | All pixel EMA | EMA pseudo labels with no prior | `--pseudo_mode ema_all` |
 | Hard prior | Direct thresholded AutoSAMUS pseudo labels | `--pseudo_mode hard_prior`, `ablations/external_hard_prior_*` |
 | Foreground weight floor | Minimum weight on foreground pixels | `ablations/exploratory_variants_*` |
-| Certainty only / agreement only | `w = 0.5 + 0.5 · c` and `w = 0.5 + 0.5 · a` | component ablations |
 
 ## Datasets
 

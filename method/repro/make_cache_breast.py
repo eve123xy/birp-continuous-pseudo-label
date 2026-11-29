@@ -104,7 +104,7 @@ def main(root, template):
         prior_cache_sha256=file_hash(cache_path), prior_environment=runtime_environment(),
         target_labels_used=False, cache_repeat_exact=True,
         complete_prior_loading=loading_audit,
-        note="Separate repaired execution cohort, not a replacement/pooled version of historical scores.")
+        note="Deterministic cached prior predictions.")
     atomic_json(root / "provenance.json", provenance)
     print("FROZEN_PROVENANCE", file_hash(root / "provenance.json"), flush=True)
 

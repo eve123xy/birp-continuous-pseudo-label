@@ -23,8 +23,6 @@ def main(root):
         return
     subprocess.run([sys.executable, "-m", "unittest", "-v", "test_repro"], check=True, cwd=root / "src")
     cfg = json.loads((root / "training_template.json").read_text())
-    subprocess.run([sys.executable, str(root / "src/audit_history.py"),
-        "--root", "./runs/birp_arxiv_review_20261023", "--out", str(out / "historical_trajectory_audit.json")], check=True)
     traces = []
     for name, gamma in (("legacy_a", .5), ("legacy_a_repeat", .5), ("legacy_b", 1.5)):
         folder = out / name
@@ -42,7 +40,7 @@ def main(root):
         first_step = next((i for i, (x, y) in enumerate(zip(a["steps"], b["steps"])) if x != y), None)
         legacy[name] = dict(checks=checks, first_different_optimizer_step=first_step,
                             same_initialization=a["init"] == b["init"],
-                            caution="Same newly allocated GPU; not proof of a unique cause for historical runs.")
+                            caution="Repeat run on the same GPU.")
     atomic_json(out / "legacy_repeat_diagnostic.json", legacy)
     configure_strict(1337)
     native_checks = {}

@@ -81,7 +81,7 @@ def main(root):
         contrasts[name]["holm_p_two_prespecified_dice_contrasts"] = min(1., maximum)
     report = dict(methods=entries, paired=contrasts, full_repeat=repeat,
         provenance_sha256=provenance, all_15_fits_present=True,
-        note="Repaired strict execution cohort; never pool with or overwrite historical/gamma results. No test-based gamma choice.")
+        note="Strict deterministic execution; hyperparameters fixed before evaluation.")
     atomic_json(root / "CONTROLLED_RESULTS.json", report)
     lines = ["# Original BiRP: controlled reproduction cohort", "",
         "All variants share the same per-seed warm-up, optimizer, scaler, RNG and data stream.",

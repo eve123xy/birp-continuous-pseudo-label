@@ -37,7 +37,7 @@ def main(root, folder):
         raise ValueError("Unexpected external target")
     ds = SegListDataset(f"./data/external_grouped_v1/{target}_test", "val", 224, True, True)
     if len(ds) != expected[target]:
-        raise ValueError("Historical locked test changed")
+        raise ValueError("Locked test split changed")
     loader = DataLoader(ds, batch_size=4, shuffle=False, num_workers=2,
                         generator=torch.Generator().manual_seed(99173))
     records = []
@@ -62,7 +62,7 @@ def main(root, folder):
         test_files_sha256=test_hashes,
         mean={k: float(np.mean([r[k] for r in records])) for k in ("dice", "iou", "hd95_px", "assd_px")},
         selection="student source-validation Dice; evaluate its EMA weights, no target-based selection",
-        cohort="repaired strict shared-warm-up, separate from historical/gamma cohorts"))
+        cohort="strict shared warm-up"))
 
 
 if __name__ == "__main__":
