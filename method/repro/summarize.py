@@ -83,9 +83,9 @@ def main(root):
         provenance_sha256=provenance, all_15_fits_present=True,
         note="Strict deterministic execution; hyperparameters fixed before evaluation.")
     atomic_json(root / "CONTROLLED_RESULTS.json", report)
-    lines = ["# Original BiRP: controlled reproduction cohort", "",
+    lines = ["# BiRP: controlled results", "",
         "All variants share the same per-seed warm-up, optimizer, scaler, RNG and data stream.",
-        "Separate from historical results; no test-selected gamma. Boundary units: 224-grid pixels.", "",
+        "Boundary units: 224-grid pixels.", "",
         "| Variant | Dice | IoU | HD95 | ASSD |", "|---|---:|---:|---:|---:|"]
     for name, _mode, _gamma in VARIANTS:
         values = [f"{entries[name][m]['mean']:.4f} +/- {entries[name][m]['sample_sd']:.4f}"

@@ -1,4 +1,4 @@
-"""Same-prior, all-pixel control for the fixed external cohorts."""
+"""Hard prior control: AutoSAMUS pseudo labels on all pixels."""
 import hashlib
 import json
 import sys

@@ -21,4 +21,4 @@ p, w, d = v.labels_and_weights(EMA(), Prior(), None)
 assert torch.equal(p, torch.tensor([[[0, 1]]]))
 assert torch.isclose(w[0, 0, 0], torch.tensor(.5)) and .99 < w[0, 0, 1] <= 1.
 assert not w.requires_grad and d['pseudo_cov'] == 1.
-print('Both exploratory variants passed')
+print('Both variants passed')

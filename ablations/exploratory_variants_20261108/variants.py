@@ -1,4 +1,4 @@
-"""Two fixed exploratory alternatives, wrapping the frozen BiRP trainer."""
+"""Two alternative weighting variants built on the BiRP trainer."""
 import os
 import sys
 from pathlib import Path

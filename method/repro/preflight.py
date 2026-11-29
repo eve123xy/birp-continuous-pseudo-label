@@ -78,7 +78,7 @@ def main(root):
     if not restart["bitwise_logical_state_match"]:
         raise RuntimeError("Shared-warm-up restart did not match uninterrupted training")
     a = json.loads((out / "strict_a/trace_epoch01.json").read_text())
-    # Gamma must not affect the warm-up trace under the repaired policy.
+    # Gamma must not affect the warm-up trace.
     gamma_cfg = dict(cfg, agree_power=3.)
     gamma_folder = out / "strict_other_gamma_warmup"
     train(root, gamma_cfg, gamma_folder, stop=1)

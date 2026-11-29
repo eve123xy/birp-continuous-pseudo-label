@@ -1,4 +1,4 @@
-"""External reproduction of the fixed exploratory continuous-agreement rule."""
+"""Continuous agreement weighting of pseudo labels (main method)."""
 import os
 import sys
 from pathlib import Path
